@@ -9,7 +9,9 @@ export const useListOrdersAdmin = () => {
 
   const fetchOrders = async () => {
     try {
-      const data = await getAllOrders();
+       const token = localStorage.getItem("accessToken");
+      const data = await getAllOrders(token);
+      console.log(data);
       setOrders(data.result);
     } catch (error) {
       toast.error("Lỗi khi tải đơn hàng.");

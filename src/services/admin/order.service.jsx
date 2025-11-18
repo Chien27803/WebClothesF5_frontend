@@ -4,7 +4,13 @@ import { get, patch, post } from "../../utils/request";
 
   
  export const getAllOrders= async() =>{
-  const res = await get("api/admin/ordersAdmin");
+  const getToken = () => localStorage.getItem("accessToken");
+
+  const res = await get("api/admin/ordersAdmin", {
+    headers: {
+      Authorization: `Bearer ${getToken()}`
+    }
+  });
   return res.data;
 }
 

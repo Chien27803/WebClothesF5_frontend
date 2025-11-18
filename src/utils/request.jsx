@@ -1,10 +1,12 @@
 const api = import.meta.env.VITE_API_URL;
 
+// ---- TOKEN ----
 const getAuthHeaders = () => {
   const token = localStorage.getItem("accessToken");
   return token ? { Authorization: `Bearer ${token}` } : {};
 };
 
+// ---- PUBLIC ENDPOINTS ----
 const isPublicEnpoint = (path) => {
   return [
     "auth/login",
@@ -17,21 +19,20 @@ const isPublicEnpoint = (path) => {
     "api/products",
     "auth/social-login",
     "auth/login/google",
-
-    "api/admin/ordersAdmin",
-    "api/chatbot/ask",
+    
     "auth/forgot/OTPRequest",
     "auth/forgot/checkOTP",
-    "auth/forgot/reset",
-    "api/admin/products"
+    "auth/forgot/reset"
+    
   ].some(item => path.startsWith(item));
 };
 
+// ---- REFRESH TOKEN ----
 export const refreshToken = async () => {
   const token = localStorage.getItem("accessToken");
   if (!token) return null;
 
-  const res = await fetch(`${api}auth/refreshToken`, {
+  const res = await fetch(`${api.replace(/\/$/, "")}/auth/refreshToken`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ token }),
@@ -41,87 +42,74 @@ export const refreshToken = async () => {
     const data = await res.json();
     localStorage.setItem("accessToken", data.result.token);
     return data.result.token;
-  } else {
-    localStorage.removeItem("accessToken");
-    localStorage.removeItem("profile");
-    return null;
   }
+
+  localStorage.removeItem("accessToken");
+  localStorage.removeItem("profile");
+  return null;
 };
 
+// ---- FETCH WITH RETRY ----
 const fetchWithAuthRetry = async (path, options = {}, retryCount = 1) => {
-  const fullUrl = `${api}${path}`;
+  const fullUrl = `${api.replace(/\/$/, "")}/${path.replace(/^\//, "")}`;
 
-  // Nếu không phải public endpoint, thêm Authorization
-  if (!isPublicEnpoint(path)) {
-    options.headers = {
-      ...(options.headers || {}),
-      ...getAuthHeaders(),
-    };
-  }
+  const isFormData = options.body instanceof FormData;
+
+  // 🔥 GIỮ LẠI HEADERS GỐC → KHÔNG BAO GIỜ GHI ĐÈ
+  const baseHeaders = options.headers || {};
+
+  const finalHeaders = {
+    ...baseHeaders,
+    ...(isFormData ? {} : { "Content-Type": "application/json" }),
+    ...(isPublicEnpoint(path) ? {} : getAuthHeaders())
+  };
+
+  options.headers = finalHeaders;
 
   const res = await fetch(fullUrl, options);
 
-  if (res.status === 401 && retryCount > 0) {
-    const newToken = await refreshToken();
-    if (newToken) {
-      // Cập nhật header Authorization và thử lại
-      options.headers = {
-        ...(options.headers || {}),
-        Authorization: `Bearer ${newToken}`,
-      };
-      return await fetchWithAuthRetry(path, options, retryCount - 1);
-    }
-  }
-
-  let data;
-  try {
-    data = await res.json();
-  } catch {
-    data = null;
-  }
+  let data = null;
+  try { data = await res.json(); } catch {}
 
   return { status: res.status, data };
 };
 
-// ----- API Methods -----
+// ---- METHODS ----
 export const get = async (path) => {
   return fetchWithAuthRetry(path, {
     method: "GET",
-    credentials: "include"
+    credentials: "include",
   });
 };
 
-export const post = async (path, newData) => {
-
-  const isFormData = newData instanceof FormData;
-  const headers = !isFormData ? { "Content-Type": "application/json" } : undefined;
+export const post = async (path, body) => {
+  const isFormData = body instanceof FormData;
 
   return fetchWithAuthRetry(path, {
     method: "POST",
     credentials: "include",
-    headers,
-    body: isFormData ? newData : JSON.stringify(newData),
+    headers: isFormData ? {} : { "Content-Type": "application/json" },
+    body: isFormData ? body : JSON.stringify(body),
   });
 };
 
-export const patch = async (path, item) => {
-  const isFormData = item instanceof FormData;
-  const headers = !isFormData ? { "Content-Type": "application/json" } : undefined;
+export const patch = async (path, body) => {
+  const isFormData = body instanceof FormData;
 
   return fetchWithAuthRetry(path, {
     method: "PATCH",
     credentials: "include",
-    headers,
-    body: isFormData ? item : JSON.stringify(item),
+    headers: isFormData ? {} : { "Content-Type": "application/json" },
+    body: isFormData ? body : JSON.stringify(body),
   });
 };
 
-export const del = async (path, id) => {
+export const del = async (path, body) => {
   return fetchWithAuthRetry(path, {
     method: "DELETE",
     credentials: "include",
     headers: { "Content-Type": "application/json" },
-    body: id ? JSON.stringify(id) : null,
+    body: body ? JSON.stringify(body) : null,
   });
 };
 

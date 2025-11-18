@@ -47,7 +47,9 @@ export default function Chatbot() {
         setIsTyping(true);
 
         try {
-            const res = await sendQuestion({ question });
+            const res = await sendQuestion ({message:question});
+
+            console.log(res.data.result);
             const botMessage = {
                 role: 'bot',
                 content: res.data.result,

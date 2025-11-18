@@ -20,45 +20,45 @@ export const navbarLinks = [
         ],
     },
     {
-        title: "Accounts",
+        title: "Tài khoản",
         links: [
             {
-                label: "Accounts",
+                label: "Tài khoản",
                 icon: Users,
                 path: `${config.prefixAdmin}/accounts`,
             }
         ],
     },
     {
-        title: "Categories",
+        title: "Danh mục",
         links: [
             {
-                label: "Categories",
+                label: "Danh mục sản phẩm",
                 icon: Folder,
                 path: `${config.prefixAdmin}/categories`,
             }
         ],
     },
     {
-        title: "Orders",
+        title: "Đơn",
         links: [
             {
-                label: "Orders",
+                label: "Đơn đặt hàng",
                 icon: ShoppingBag,
                 path: `${config.prefixAdmin}/ordersAdmin`,
             }
         ],
     },
     {
-        title: "Products",
+        title: "Sản phẩm",
         links: [
             {
-                label: "Products",
+                label: "Sản phẩm",
                 icon: Package,
                 path: `${config.prefixAdmin}/products`,
             },
             {
-                label: "New product",
+                label: "Thêm sản phẩm",
                 icon: CirclePlus,
                 path: `${config.prefixAdmin}/new-product`,
             }
@@ -66,25 +66,25 @@ export const navbarLinks = [
     },
     
     {
-        title: "Roles",
+        title: "Vai trò",
         links: [
             {
-                label: "Roles",
+                label: "Vai trò",
                 icon: ShieldCheck,
                 path: `${config.prefixAdmin}/roles`,
             },
             {
-                label: "Permissions",
+                label: "Phân quyền",
                 icon: KeyRound,
                 path:  `${config.prefixAdmin}/permissions`,
             }
         ],
     },
     {
-        title: "Settings",
+        title: "Cài đặt",
         links: [
             {
-                label: "Settings",
+                label: "Cài đặt",
                 icon: Settings,
                 path: "/settings",
             },

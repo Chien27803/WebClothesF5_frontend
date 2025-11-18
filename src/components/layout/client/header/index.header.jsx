@@ -142,9 +142,10 @@ export default function Header({ headerRef }) {
                         <div className="flex items-center">
                             <img
                                 
-                                src="https://pos.nvncdn.com/a135ac-81120/store/20200723_uouW5nbd4a4NIQY2BcD3tuMN.jpg"
+                                src="http://res.cloudinary.com/dq4guha5o/image/upload/3323bdce-cc8e-4c3f-9237-f451c12a93a3_Gemini_Generated_Image_hgir7phgir7phgir"
                                 alt="Logo"
-                                className="h-8 md:h-10 w-full"
+                                className="h-16 md:h-20 w-full"
+                                
                             />
                         </div>
 

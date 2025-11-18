@@ -117,7 +117,7 @@ export default function Home() {
                     {heroImages.map((img, index) => {
                         const slideContent = [
                             {
-                                tagline: "Chào mừng đến F5",
+                                tagline: "Chào mừng đến FoxyStore",
                                 title: ["Điểm đến thời trang", "của bạn"],
                                 highlight: "đang chờ đón",
                                 description: "Khám phá những xu hướng mới nhất và phong cách vượt thời gian trong bộ sưu tập được tuyển chọn của chúng tôi. Từ trang phục hàng ngày đến những bộ váy dạ hội thanh lịch.",
@@ -212,7 +212,7 @@ export default function Home() {
                                             </div>
                                             <div className="w-16 sm:w-28 h-16 sm:h-28 bg-white rounded-full flex items-center justify-center shadow-xl border-4 border-pink-200">
                                                 <div className="text-center">
-                                                    <div className="text-lg sm:text-3xl font-bold text-pink-600">F5</div>
+                                                    <div className="text-lg sm:text-3xl font-bold text-pink-600">Foxy</div>
                                                     <div className="text-xs sm:text-sm text-gray-600">CLOTHES</div>
                                                 </div>
                                             </div>
