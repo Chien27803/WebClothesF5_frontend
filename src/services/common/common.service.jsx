@@ -1,4 +1,4 @@
-import { get } from "../../utils/request"
+import { get,del } from "../../utils/request"
 
 export const getColors = async () => {
     const res = await get("api/common/colors");
@@ -12,5 +12,10 @@ export const getSizes = async () => {
 
 export const getCategories = async () => {
     const res = await get("api/common/categories");
+    
+    return res;
+}
+export const deleteCategory = async (id) => {
+    const res = await del(`api/admin/categories/${id}`);    
     return res;
 }

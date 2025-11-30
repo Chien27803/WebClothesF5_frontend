@@ -1,4 +1,4 @@
-import { get, patch, post } from "../../utils/request"
+import { get, patch, post,del } from "../../utils/request"
 import { prefixAdmin } from "../../constants";
 
 export const createCategory = async (data) => {
@@ -13,5 +13,9 @@ export const getCategoryById = async (id) => {
 
 export const updateCategory = async (id, data) => {
     const res = await patch(`${prefixAdmin}/categories/${id}`, data);
+    return res;
+}
+export const deleteCategory = async (id) => {
+    const res = await del(`api/common/categories/${id}`);    
     return res;
 }

@@ -7,6 +7,7 @@ export const ListCategory = () => {
 
     const fetchCategories = async () => {
         const res = await getCategories();
+        console.log(res);
         if (res.status === 200) {
             setCategories(res.data.result);
         }else if (res.status === 403){
