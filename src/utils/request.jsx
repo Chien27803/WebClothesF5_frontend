@@ -15,6 +15,7 @@ const isPublicEnpoint = (path) => {
     "auth/sendEmail",
     "api/common/colors",
     "api/common/sizes",
+    "api/chatbot/ask",
     
     "api/products",
     "auth/social-login",

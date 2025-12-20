@@ -1,4 +1,4 @@
-import { Boxes, ChartColumn, CirclePlus, Folder, Home, KeyRound, NotepadText, Package, PackagePlus, Settings, ShieldCheck, ShoppingBag, UserCheck, UserPlus, Users } from "lucide-react";
+import { Boxes, ChartColumn, CirclePlus, Folder, Home, KeyRound, NotepadText, Package, PackagePlus, Settings, ShieldCheck, ShoppingBag, UserCheck, UserPlus, Users, HelpCircle } from "lucide-react";
 import {config} from "../config/index.config";
 import ProfileImage from "@/assets/profile-image.jpg";
 import ProductImage from "@/assets/product-image.jpg";
@@ -87,6 +87,16 @@ export const navbarLinks = [
                 label: "Cài đặt",
                 icon: Settings,
                 path: "/settings",
+            },
+        ],
+    },
+    {
+        title: "Hỗ trợ",
+        links: [
+            {
+                label: "Hỗ trợ",
+                icon: HelpCircle,
+                path: `${config.prefixAdmin}/supports`,
             },
         ],
     },

@@ -22,6 +22,7 @@ import Payment from "../../view/client/payment/index.payment.jsx";
 import PaymentCallback from "../../view/client/payment/callBack.payment.jsx";
 import Order from "../../view/client/order/index.order.jsx";
 import OrdersAdmin from "../../view/admin/orders/index.orders.jsx";
+import Support from "../../view/admin/support/index.support.jsx";
 
 import Favorite from "../../view/client/user/favorite.jsx";
 
@@ -149,6 +150,10 @@ export const router = [
                     {
                         path: "ordersAdmin",
                         element: <OrdersAdmin /> 
+                    },
+                    {
+                        path: "supports",
+                        element: <Support/>
                     },
                 ]
             },

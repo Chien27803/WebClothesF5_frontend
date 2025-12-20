@@ -22,7 +22,7 @@ export const Sidebar = forwardRef(({ collapsed }, ref) => {
         >
             <div className="flex gap-x-3 p-3">
                 <img
-                    src={"https://pos.nvncdn.com/a135ac-81120/store/20200723_uouW5nbd4a4NIQY2BcD3tuMN.jpg"}
+                    src={"https://res.cloudinary.com/dq4guha5o/image/upload/v1764510837/z7278593864790_3ec1700afa61d2854e993050e4023ad8_mvtoh5.jpg"}
                     alt="Logoipsum"
                     className="w-full object-contain h-10 dark:hidden"
                     // className="dark:hidden"
