@@ -85,6 +85,8 @@ const Payment = () => {
             window.location.href = `/payments/callback?vnp_ResponseCode=00&vnp_BankCode=${selectedPayment}`
         } else {
             const res = await createUrlPayment({ amount: totalPrice, language: "vn", bankCode: selectedPayment });
+            console.log(res);
+            return;
             if (res.status === 200) {
                 window.location.href = res.data.result;
             }

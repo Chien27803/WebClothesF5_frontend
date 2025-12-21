@@ -7,7 +7,8 @@ import { Footer } from "../../../components/layout/admin/footer/footer.admin";
 
 import { CreditCard, DollarSign, Package, TrendingUp, Users } from "lucide-react";
 import { useEffect, useState } from "react";
-import { thongkeCustomers, thongkeOrder, thongkeProduct, thongkeRecent, thongkeTopOrder, thongkeTotalMonth } from "../../../services/admin/dashboard.jsx";
+import { thongkeCustomers, thongkeOrder, thongkeProduct, thongkeRecent, thongkeTopOrder, thongkeTotalMonth,xuatBaoCao } from "../../../services/admin/dashboard.jsx";
+import { Button } from "antd";
 
 const DashboardPage = () => {
     const { theme } = useTheme();
@@ -99,6 +100,26 @@ const DashboardPage = () => {
 
 
     }, []);
+    const excel = async () => {
+    try {
+        console.log("click_excel");
+
+        const blob = await xuatBaoCao();
+
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "doanh_thu_12_thang.xlsx";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+
+        window.URL.revokeObjectURL(url);
+    } catch (err) {
+        console.error("Xuất Excel lỗi", err);
+    }
+};
+
 
 
 
@@ -112,6 +133,7 @@ const DashboardPage = () => {
     return (
         <div className="flex flex-col gap-y-4">
             <h1 className="title">Dashboard</h1>
+
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 <div className="card">
                     <div className="card-header">
@@ -176,8 +198,13 @@ const DashboardPage = () => {
             </div>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-7">
                 <div className="card col-span-1 md:col-span-2 lg:col-span-4">
-                    <div className="card-header">
+                    <div className="card-header flex justify-between items-center">
                         <p className="card-title">Tổng quan doanh thu</p>
+                        <div className="card-actions">
+                            <button className="px-4 py-1 text-sm text-white bg-green-600 rounded hover:bg-green-700" onClick={excel}>
+                                Xuất báo cáo
+                            </button>
+                        </div>
                     </div>
                     <div className="card-body p-0">
                         <ResponsiveContainer width="100%" minWidth={500} height={300}>

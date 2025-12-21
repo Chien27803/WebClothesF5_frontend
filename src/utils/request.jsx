@@ -122,3 +122,21 @@ export const verifyToken = async (path, token) => {
     body: JSON.stringify(token)
   });
 };
+export const getBlob = async (path) => {
+  const fullUrl = `${api.replace(/\/$/, "")}/${path.replace(/^\//, "")}`;
+
+  const res = await fetch(fullUrl, {
+    method: "GET",
+    headers: {
+      ...getAuthHeaders(), // ✅ vẫn có JWT
+    },
+  });
+
+  if (!res.ok) {
+    throw new Error("Download failed");
+  }
+
+  const blob = await res.blob();
+  return blob;
+};
+
